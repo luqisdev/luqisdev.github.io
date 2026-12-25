@@ -17,17 +17,17 @@
 
     <style>
         :root {
-            --bg: #15110E;
-            --surface: #1D1814;
-            --surface-raised: #251F1A;
-            --surface-recessed: #110E0B;
-            --ink: #EAE2D6;
-            --ink-soft: #B5A99B;
-            --ink-muted: #7F7468;
-            --rule: rgba(234, 226, 214, 0.10);
-            --rule-strong: rgba(234, 226, 214, 0.22);
-            --accent: #D48A55;
-            --accent-dim: rgba(212, 138, 85, 0.14);
+            --bg: #121318;
+            --surface: #171920;
+            --surface-raised: #1D2029;
+            --surface-recessed: #0E1015;
+            --ink: #EEF0F6;
+            --ink-soft: #A5ADBF;
+            --ink-muted: #7C8497;
+            --rule: rgba(238, 240, 246, 0.08);
+            --rule-strong: rgba(238, 240, 246, 0.16);
+            --accent: #B6A9F5;
+            --accent-dim: rgba(182, 169, 245, 0.14);
             --font-serif: 'Newsreader', Georgia, serif;
             --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
@@ -57,7 +57,7 @@
             flex-direction: column;
             padding-bottom: 6.5rem;
             /* Subtle architectural drafting-mat dot grid */
-            background-image: radial-gradient(rgba(234, 226, 214, 0.065) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(238, 240, 246, 0.045) 1px, transparent 1px);
             background-size: 24px 24px;
         }
 
@@ -84,7 +84,7 @@
             position: sticky;
             top: 0;
             z-index: 40;
-            background-color: rgba(21, 17, 14, 0.85);
+            background-color: rgba(18, 19, 24, 0.86);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--rule);
@@ -132,7 +132,7 @@
             height: 6px;
             border-radius: 50%;
             background-color: var(--accent);
-            box-shadow: 0 0 6px rgba(212, 138, 85, 0.55);
+            box-shadow: 0 0 6px rgba(182, 169, 245, 0.55);
             animation: led-breathe 2.8s ease-in-out infinite;
         }
 
@@ -764,6 +764,7 @@
                 <span>İbrahim</span>
             </div>
             <div class="sb-right">
+                <a href="/kite" style="color: var(--accent);">KitBrowser (/kite) ↗</a>
                 <span class="sb-status">
                     <span class="led" aria-hidden="true"></span>
                     <span>Müsait</span>
@@ -805,14 +806,14 @@
                     </p>
 
                     <div class="quick-grid">
-                        <button type="button" class="quick-card" data-jump-project="kitebrowser">
+                        <a href="/kite" class="quick-card">
                             <div class="qc-top">
                                 <span>01 / TARAYICI</span>
-                                <span>C++ · Chromium →</span>
+                                <span>Rust · Win32 · WebView2 →</span>
                             </div>
-                            <div class="qc-title">Kite</div>
-                            <div class="qc-desc">Chromium çekirdeği üzerine inşa edilmiş, performans odaklı özel web tarayıcısı.</div>
-                        </button>
+                            <div class="qc-title">KitBrowser (Kite)</div>
+                            <div class="qc-desc">Boş sekmede 0 WebView2 süreci ile başlayan, sekmeleri park eden hafif Windows x64 tarayıcısı.</div>
+                        </a>
 
                         <button type="button" class="quick-card" data-jump-view="projeler">
                             <div class="qc-top">
