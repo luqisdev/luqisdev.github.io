@@ -3,35 +3,49 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KitBrowser — Windows x64</title>
-  <meta name="description" content="KitBrowser is a lightweight Windows x64 browser built with Rust, Win32, and WebView2." />
+  <title>KitBrowser — Fast, Quiet, Native for Windows</title>
+  <meta name="description" content="KitBrowser is a lightweight, Safari-inspired Windows x64 browser built with Rust, Win32, and WebView2." />
   <style>
     :root {
-      --bg: #121318;
-      --panel: #171920;
-      --panel-2: #1d2029;
-      --border: #262a36;
-      --border-strong: #34394a;
-      --text: #eef0f6;
-      --muted: #8b93a6;
-      --accent: #b6a9f5;
-      --accent-ink: #121318;
-      --ok: #8fd9a8;
-      --err: #f29b9b;
-      --mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+      --bg: #0b0c0f;
+      --bg-elevated: rgba(255, 255, 255, 0.035);
+      --bg-elevated-hover: rgba(255, 255, 255, 0.065);
+      --surface: #14161b;
+      --surface-2: #1b1e25;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f5f5f7;
+      --muted: #8e8e93;
+      --muted-soft: #636366;
+      --accent: #0a84ff;
+      --accent-hover: #2d96ff;
+      --accent-soft: rgba(10, 132, 255, 0.14);
+      --ok: #30d158;
+      --err: #ff453a;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
 
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 460px at 50% -120px, rgba(10, 132, 255, 0.12), transparent 70%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     a:focus-visible,
@@ -42,20 +56,25 @@
       outline-offset: 2px;
     }
 
-    .shell {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 28px 24px 64px;
+    /* Sticky frosted top bar */
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      background: rgba(11, 12, 15, 0.72);
+      border-bottom: 1px solid var(--border);
     }
 
     .topbar {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 36px;
     }
 
     .brand {
@@ -66,320 +85,437 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.96rem;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
-    .brand-tag {
-      font-family: var(--mono);
-      font-size: 0.76rem;
+    .brand-arch {
+      font-size: 0.72rem;
+      font-weight: 500;
       color: var(--muted);
-      padding-left: 8px;
-      border-left: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
     }
 
     .nav {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 0.88rem;
+      gap: 24px;
+      font-size: 0.86rem;
     }
 
     .nav a {
       color: var(--muted);
       text-decoration: none;
+      transition: color 0.18s ease;
     }
 
-    .nav a:hover { color: var(--text); }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 340px minmax(0, 1fr);
-      gap: 44px;
-      align-items: start;
+    .nav a:hover {
+      color: var(--text);
     }
 
-    .rail {
-      position: sticky;
-      top: 24px;
+    .shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px 88px;
+    }
+
+    /* Centered Editorial Hero */
+    .hero {
+      text-align: center;
+      padding: 76px 0 48px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 22px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .version-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .version-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: 1.95rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
+      margin: 0 0 18px;
+      font-size: clamp(2.35rem, 5vw, 3.45rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #ffffff 0%, #b8bcc7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .lead {
-      margin: 0 0 22px;
+      margin: 0 auto 32px;
+      max-width: 560px;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
     }
 
-    .dl-stack {
+    .cta-row {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 6px;
-      font-size: 0.9rem;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.92rem;
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid var(--border-strong);
-      background: var(--panel);
+      background: var(--bg-elevated);
       color: var(--text);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
 
-    .btn:hover { background: var(--panel-2); }
+    .btn:hover {
+      background: var(--bg-elevated-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
 
     .btn-primary {
       background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
+      border-color: transparent;
+      color: #ffffff;
       font-weight: 600;
+      box-shadow: 0 8px 24px rgba(10, 132, 255, 0.24);
     }
 
     .btn-primary:hover {
-      background: #c4b8f7;
-      border-color: #c4b8f7;
+      background: var(--accent-hover);
+      border-color: transparent;
     }
 
-    .btn-sub {
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      opacity: 0.78;
+    .btn-meta {
+      font-size: 0.78rem;
+      opacity: 0.82;
+      font-weight: 400;
     }
 
-    .meta-links {
+    .hero-links {
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
+      gap: 18px;
+      font-size: 0.8rem;
+      color: var(--muted-soft);
+    }
+
+    .hero-links a {
       color: var(--muted);
-      padding-top: 6px;
+      text-decoration: none;
+      transition: color 0.18s ease;
     }
 
-    .meta-links a {
-      color: var(--muted);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .meta-links a:hover { color: var(--text); }
-
-    .content {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .frame {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .frame-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 14px;
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .frame-tabs {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .ftab {
-      padding: 3px 9px;
-      border-radius: 4px;
-      border: 1px solid transparent;
-      font-size: 0.75rem;
-    }
-
-    .ftab.active {
-      background: var(--panel);
-      border-color: var(--border-strong);
+    .hero-links a:hover {
       color: var(--text);
     }
 
-    .ftab.parked {
-      color: var(--muted);
-      border-color: var(--border);
+    /* Browser Showcase Frame */
+    .showcase {
+      margin: 12px 0 64px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
     }
 
-    .state-grid {
+    .win-chrome {
+      padding: 12px 16px;
+      background: #17191f;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .win-tabstrip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tab-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-pill {
+      padding: 5px 13px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .tab-pill.active {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .win-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .win-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .omnibox {
+      width: min(440px, 100%);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: -0.005em;
+    }
+
+    .omnibox strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .metrics-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
     }
 
-    .state-cell {
-      padding: 14px 16px;
+    .metric {
+      padding: 26px 24px;
       border-right: 1px solid var(--border);
     }
 
-    .state-cell:last-child { border-right: 0; }
+    .metric:last-child {
+      border-right: 0;
+    }
 
-    .state-label {
-      font-family: var(--mono);
+    .metric-k {
       font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-v {
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text);
       margin-bottom: 4px;
     }
 
-    .state-val {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 2px;
+    .metric-v.blue {
+      color: #64a2ff;
     }
 
-    .state-val.accent { color: var(--accent); }
-
-    .state-note {
-      font-size: 0.8rem;
+    .metric-d {
+      font-size: 0.85rem;
       color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Section Headings */
+    .section-head {
+      margin: 0 0 22px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64a2ff;
+      margin-bottom: 6px;
     }
 
     .section-title {
-      margin: 0 0 10px;
-      font-size: 0.8rem;
-      font-family: var(--mono);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
     }
 
-    .specs {
-      border-top: 1px solid var(--border);
-    }
-
-    .spec-row {
+    /* Bento Feature Grid */
+    .bento {
       display: grid;
-      grid-template-columns: 170px 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
+      margin-bottom: 64px;
     }
 
-    .spec-k {
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      padding-top: 2px;
-    }
-
-    .spec-v { color: var(--text); }
-
-    .report-panel {
-      background: var(--panel);
+    .card {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .report-head {
+    .card:hover {
+      background: var(--bg-elevated-hover);
+      border-color: var(--border-strong);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Bug Report Section */
+    .report-card {
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .report-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
-      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
-    .report-head h2 {
+    .report-top h2 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.25rem;
       font-weight: 600;
+      letter-spacing: -0.02em;
     }
 
-    .report-head span {
-      font-family: var(--mono);
-      font-size: 0.76rem;
+    .report-top span {
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
     label {
       display: block;
       font-size: 0.82rem;
+      font-weight: 500;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     input, textarea {
       width: 100%;
-      padding: 9px 11px;
-      border-radius: 6px;
+      padding: 11px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border-strong);
-      background: var(--bg);
+      background: rgba(0, 0, 0, 0.28);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.9rem;
-      margin-bottom: 12px;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
 
     input:focus, textarea:focus {
       border-color: var(--accent);
+      background: rgba(0, 0, 0, 0.42);
     }
 
     textarea {
-      min-height: 98px;
+      min-height: 108px;
       resize: vertical;
     }
 
     .form-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
     }
 
     .form-actions .btn {
-      justify-content: center;
-      padding: 8px 15px;
+      padding: 10px 20px;
+      font-size: 0.88rem;
     }
 
     .status {
-      margin-top: 10px;
-      font-family: var(--mono);
-      font-size: 0.8rem;
+      margin-top: 12px;
+      font-size: 0.84rem;
       min-height: 1.2em;
-      color: var(--accent);
+      color: #64a2ff;
     }
 
     .status.ok { color: var(--ok); }
     .status.err { color: var(--err); }
 
     footer {
-      margin-top: 48px;
-      padding-top: 18px;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 24px 42px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
+      font-size: 0.8rem;
+      color: var(--muted-soft);
     }
 
     footer a {
@@ -387,149 +523,179 @@
       text-decoration: none;
     }
 
-    footer a:hover { color: var(--text); }
+    footer a:hover {
+      color: var(--text);
+    }
 
-    @media (max-width: 840px) {
-      .layout {
-        grid-template-columns: 1fr;
-        gap: 32px;
+    @media (max-width: 780px) {
+      .hero {
+        padding: 52px 0 36px;
       }
-      .rail { position: static; }
-      .state-grid { grid-template-columns: 1fr; }
-      .state-cell {
+      .metrics-grid,
+      .bento {
+        grid-template-columns: 1fr;
+      }
+      .metric {
         border-right: 0;
         border-bottom: 1px solid var(--border);
       }
-      .state-cell:last-child { border-bottom: 0; }
-      .spec-row {
-        grid-template-columns: 1fr;
-        gap: 4px;
+      .metric:last-child {
+        border-bottom: 0;
+      }
+      .report-card {
+        padding: 22px;
+      }
+      .nav {
+        gap: 14px;
+      }
+      .brand-arch {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
+  <div class="topbar-wrap">
     <header class="topbar">
       <a class="brand" href="#">
-        <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="6" y="8" width="52" height="48" rx="13" fill="#1d2029" stroke="#34394a" stroke-width="3"/>
-          <path d="M22 18V46" stroke="#b6a9f5" stroke-width="7" stroke-linecap="round"/>
-          <path d="M41 19L27 32L41 45" stroke="#eef0f6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="6" y="8" width="52" height="48" rx="14" fill="#1b1e25" stroke="rgba(255,255,255,0.16)" stroke-width="3"/>
+          <path d="M22 18V46" stroke="#0a84ff" stroke-width="7" stroke-linecap="round"/>
+          <path d="M41 19L27 32L41 45" stroke="#f5f5f7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span>KitBrowser</span>
-        <span class="brand-tag">win-x64</span>
+        <span class="brand-arch">Windows x64</span>
       </a>
       <nav class="nav">
+        <a href="#overview">Overview</a>
         <a href="#architecture">Architecture</a>
-        <a href="#report">Report bug</a>
+        <a href="#report">Feedback</a>
         <a href="https://github.com/luqisdev/KitBrowser" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </header>
-
-    <div class="layout">
-      <aside class="rail">
-        <h1>A quiet Windows browser in Rust.</h1>
-        <p class="lead">
-          Native Win32 chrome paired with a single live WebView2 controller per window. Blank tabs stay purely native; background tabs park and release their controller.
-        </p>
-
-        <div class="dl-stack">
-          <a class="btn btn-primary" href="https://github.com/luqisdev/KitBrowser/releases/download/v1.5.0/KitBrowser-Setup-x64-1.5.0.exe">
-            <span>Download Installer</span>
-            <span class="btn-sub">v1.5.0 &middot; x64 .exe</span>
-          </a>
-          <a class="btn" href="https://github.com/luqisdev/KitBrowser/releases/download/v1.5.0/KitBrowser-Portable-x64-1.5.0.zip">
-            <span>Portable Archive</span>
-            <span class="btn-sub">v1.5.0 &middot; .zip</span>
-          </a>
-        </div>
-
-        <div class="meta-links">
-          <a href="https://github.com/luqisdev/KitBrowser/releases/tag/v1.5.0" target="_blank" rel="noopener">Release notes</a>
-          <a href="https://github.com/luqisdev/KitBrowser/releases/download/v1.5.0/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS</a>
-          <span>GPL-3.0-only</span>
-        </div>
-      </aside>
-
-      <main class="content">
-        <section class="frame" aria-label="Tab lifecycle overview">
-          <div class="frame-bar">
-            <div class="frame-tabs">
-              <span class="ftab active">Active tab</span>
-              <span class="ftab parked">Parked tab</span>
-              <span class="ftab parked">New Tab</span>
-            </div>
-            <span>1 live controller / window</span>
-          </div>
-          <div class="state-grid">
-            <div class="state-cell">
-              <div class="state-label">COLD BLANK START</div>
-              <div class="state-val accent">0 WV2 processes</div>
-              <div class="state-note">Win32 shell only until you open a URL</div>
-            </div>
-            <div class="state-cell">
-              <div class="state-label">INACTIVE TABS</div>
-              <div class="state-val">Parked cleanly</div>
-              <div class="state-note">Scroll, media checkpoint &amp; cookies kept</div>
-            </div>
-            <div class="state-cell">
-              <div class="state-label">DNS &amp; UPDATES</div>
-              <div class="state-val">Scoped &amp; signed</div>
-              <div class="state-note">Cloudflare DoH + ECDSA P-256 manifest</div>
-            </div>
-          </div>
-        </section>
-
-        <section id="architecture">
-          <h2 class="section-title">Technical Notes</h2>
-          <div class="specs">
-            <div class="spec-row">
-              <div class="spec-k">UI &amp; Runtime</div>
-              <div class="spec-v">Native Rust + Win32 GDI/DWM window chrome; Evergreen WebView2 Runtime for web content.</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-k">Session retention</div>
-              <div class="spec-v">Shared WebView2 environment stays warm across tab/workspace switches while a web tab exists; closes all WebView2 processes when the last web tab closes.</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-k">Secure DNS</div>
-              <div class="spec-v">Optional one-click Cloudflare (1.1.1.1) DoH resolver scoped strictly to KitBrowser without modifying Windows adapter or proxy settings.</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-k">Updates</div>
-              <div class="spec-v">Signed manifest (`kitbrowser-update-manifest-v1.json`) verified with an embedded ECDSA P-256 key and installer SHA-256 before handoff.</div>
-            </div>
-          </div>
-        </section>
-
-        <section id="report" class="report-panel">
-          <div class="report-head">
-            <h2>Report a bug</h2>
-            <span>No GitHub login needed</span>
-          </div>
-          <form id="reportForm">
-            <label for="rTitle">Short title</label>
-            <input id="rTitle" type="text" maxlength="120" placeholder="e.g. Tab stays parked after sleep" required />
-
-            <label for="rDetails">What happened?</label>
-            <textarea id="rDetails" maxlength="2500" placeholder="Steps to reproduce or what you observed..." required></textarea>
-
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="sendBtn">Send report</button>
-              <button type="button" class="btn" id="copyBtn">Copy text</button>
-            </div>
-            <div class="status" id="statusMsg" role="status" aria-live="polite"></div>
-          </form>
-        </section>
-      </main>
-    </div>
-
-    <footer>
-      <span>KitBrowser &middot; Windows 10/11 x64</span>
-      <a href="https://github.com/luqisdev/KitBrowser" target="_blank" rel="noopener">luqisdev/KitBrowser</a>
-    </footer>
   </div>
+
+  <main class="shell">
+    <section class="hero">
+      <a id="releasePill" class="version-pill" href="https://github.com/luqisdev/KitBrowser/releases/tag/v1.6.4" target="_blank" rel="noopener">
+        <span class="version-dot"></span>
+        <span id="releasePillText">v1.6.4 &middot; Windows 10 &amp; 11 x64</span>
+      </a>
+
+      <h1>Fast, quiet, native.</h1>
+      <p class="lead">
+        A Safari-inspired Windows browser built in Rust and Win32. One live WebView2 controller per window, zero background bloat, and smart tab parking.
+      </p>
+
+      <div class="cta-row">
+        <a id="installerBtn" class="btn btn-primary" href="https://github.com/luqisdev/KitBrowser/releases/download/v1.6.4/KitBrowser-Setup-x64-1.6.4.exe">
+          <span>Download Installer</span>
+          <span id="installerVer" class="btn-meta">v1.6.4 .exe</span>
+        </a>
+        <a id="portableBtn" class="btn" href="https://github.com/luqisdev/KitBrowser/releases/download/v1.6.4/KitBrowser-Portable-x64-1.6.4.zip">
+          <span>Portable ZIP</span>
+          <span id="portableVer" class="btn-meta">v1.6.4</span>
+        </a>
+      </div>
+
+      <div class="hero-links">
+        <a id="notesLink" href="https://github.com/luqisdev/KitBrowser/releases/tag/v1.6.4" target="_blank" rel="noopener">Release notes</a>
+        <span>&middot;</span>
+        <a id="shaLink" href="https://github.com/luqisdev/KitBrowser/releases/download/v1.6.4/SHA256SUMS.txt" target="_blank" rel="noopener">SHA-256 checksums</a>
+        <span>&middot;</span>
+        <span>GPL-3.0-only</span>
+      </div>
+    </section>
+
+    <section id="overview" class="showcase" aria-label="KitBrowser architecture preview">
+      <div class="win-chrome">
+        <div class="win-tabstrip">
+          <div class="tab-pills">
+            <span class="tab-pill active">KitBrowser</span>
+            <span class="tab-pill">Mail &middot; Parked</span>
+            <span class="tab-pill">New Tab</span>
+          </div>
+          <span class="win-badge">1 live controller / window</span>
+        </div>
+        <div class="win-toolbar">
+          <div class="omnibox"><strong>luqis.live</strong>/kite</div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-k">Cold Blank Start</div>
+          <div class="metric-v blue">0 WV2 processes</div>
+          <div class="metric-d">Pure native Win32 shell until you open a web page.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-k">Smart Tab Parking</div>
+          <div class="metric-v">15-min idle sleep</div>
+          <div class="metric-d">Preserves scroll, media state, and session cookies.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-k">Security &amp; Updates</div>
+          <div class="metric-v">Signed &amp; scoped</div>
+          <div class="metric-d">Optional Cloudflare DoH and ECDSA P-256 updates.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="section-head">
+        <div class="section-eyebrow">Architecture</div>
+        <h2 class="section-title">Designed for speed and restraint.</h2>
+      </div>
+
+      <div class="bento">
+        <article class="card">
+          <h3>Native Rust + Win32 Chrome</h3>
+          <p>Window chrome, floating tabs, centered address pill, and Settings are rendered directly in Win32 GDI/DWM with zero Electron or JS framework overhead.</p>
+        </article>
+
+        <article class="card">
+          <h3>Warm Session Retention</h3>
+          <p>The shared WebView2 environment stays warm across tab and workspace switches while a web tab is open, and cleanly releases all processes when the last web tab closes.</p>
+        </article>
+
+        <article class="card">
+          <h3>Scoped Cloudflare DNS</h3>
+          <p>Enable 1.1.1.1 DNS-over-HTTPS strictly inside KitBrowser with one click — without altering system network adapters or Windows proxy settings.</p>
+        </article>
+
+        <article class="card">
+          <h3>Cryptographically Signed Updates</h3>
+          <p>Every update manifest is verified against an embedded ECDSA P-256 public key and installer SHA-256 checksum before handoff.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="report" class="report-card">
+      <div class="report-top">
+        <h2>Send feedback or report a bug</h2>
+        <span>No GitHub account required</span>
+      </div>
+
+      <form id="reportForm">
+        <label for="rTitle">Summary</label>
+        <input id="rTitle" type="text" maxlength="120" placeholder="Short title (e.g. Tab behavior after sleep)" required />
+
+        <label for="rDetails">Details</label>
+        <textarea id="rDetails" maxlength="2500" placeholder="Steps to reproduce or what you observed..." required></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="sendBtn">Send report</button>
+          <button type="button" class="btn" id="copyBtn">Copy text</button>
+        </div>
+        <div class="status" id="statusMsg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>KitBrowser &middot; Windows 10/11 x64</span>
+    <a href="https://github.com/luqisdev/KitBrowser" target="_blank" rel="noopener">github.com/luqisdev/KitBrowser</a>
+  </footer>
 
   <script>
     const REPORT_WORKER_URL = "https://kitbrowser-report.halilcemre03.workers.dev/report";
@@ -585,6 +751,33 @@
         sendBtn.disabled = false;
       }
     });
+
+    // Keep download links automatically synced to the latest GitHub release
+    fetch("https://api.github.com/repos/luqisdev/KitBrowser/releases/latest")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel || !rel.tag_name) return;
+        const tag = rel.tag_name;
+        const ver = tag.replace(/^v/, "");
+        document.getElementById("releasePill").href = rel.html_url || `https://github.com/luqisdev/KitBrowser/releases/tag/${tag}`;
+        document.getElementById("releasePillText").textContent = `${tag} \u00b7 Windows 10 & 11 x64`;
+        document.getElementById("notesLink").href = rel.html_url || `https://github.com/luqisdev/KitBrowser/releases/tag/${tag}`;
+        document.getElementById("installerVer").textContent = `${tag} .exe`;
+        document.getElementById("portableVer").textContent = tag;
+        if (Array.isArray(rel.assets)) {
+          const inst = rel.assets.find((a) => a.name && a.name.endsWith(".exe"));
+          const port = rel.assets.find((a) => a.name && a.name.includes("Portable") && a.name.endsWith(".zip"));
+          const sha = rel.assets.find((a) => a.name === "SHA256SUMS.txt");
+          if (inst) document.getElementById("installerBtn").href = inst.browser_download_url;
+          if (port) document.getElementById("portableBtn").href = port.browser_download_url;
+          if (sha) document.getElementById("shaLink").href = sha.browser_download_url;
+        } else {
+          document.getElementById("installerBtn").href = `https://github.com/luqisdev/KitBrowser/releases/download/${tag}/KitBrowser-Setup-x64-${ver}.exe`;
+          document.getElementById("portableBtn").href = `https://github.com/luqisdev/KitBrowser/releases/download/${tag}/KitBrowser-Portable-x64-${ver}.zip`;
+          document.getElementById("shaLink").href = `https://github.com/luqisdev/KitBrowser/releases/download/${tag}/SHA256SUMS.txt`;
+        }
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
