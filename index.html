@@ -394,7 +394,7 @@
     </section>
 
     <section class="showcase" aria-label="Öne çıkan proje">
-      <div class="showcase-eyebrow" id="kbVerBadge">KitBrowser Chromium v1.1.0 &middot; WebView2 v1.6.4</div>
+      <div class="showcase-eyebrow" id="kbVerBadge">KitBrowser Chromium v1.0.2 &middot; WebView2 v1.6.4</div>
       <h2>Sade. Hızlı. Yerel.</h2>
       <p>
         Pure Rust ile geliştirilmiş Windows x64 tarayıcısı. Tam uyumlu Chromium (CEF 158 + Direct2D + Mica) ve ultra hafif WebView2 sürümleriyle.
@@ -567,7 +567,7 @@
         fetch("https://api.github.com/repos/luqisdev/KitBrowser-Chromium/releases/latest").then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetch("https://api.github.com/repos/luqisdev/KitBrowser/releases/latest").then((r) => (r.ok ? r.json() : null)).catch(() => null)
       ]).then(([cr, wv]) => {
-        const crTag = cr && cr.tag_name ? cr.tag_name : "v1.1.0";
+        const crTag = cr && cr.tag_name ? cr.tag_name : "v1.0.2";
         const wvTag = wv && wv.tag_name ? wv.tag_name : "v1.6.4";
         document.getElementById("kbVerBadge").textContent = `KitBrowser Chromium ${crTag} \u00b7 WebView2 ${wvTag}`;
       });
