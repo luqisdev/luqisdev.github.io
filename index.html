@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>İbrahim — luqis.live</title>
-  <meta name="description" content="İbrahim — 2017'den beri Rust, C++, Win32 ve Web teknolojileriyle sade yazılımlar geliştiren yazılım geliştirici." />
+  <meta name="description" content="İbrahim (luqisdev) — Çukurova Üniversitesi Bilgisayar Programcılığı öğrencisi. Web, mobil ve pratik masaüstü yazılım araçları geliştiriyor." />
   <style>
     :root {
       --bg: #000000;
@@ -98,7 +98,7 @@
     .hero {
       text-align: center;
       padding: 96px 0 72px;
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto;
     }
 
@@ -119,9 +119,9 @@
 
     .hero-sub {
       margin: 0 auto 34px;
-      max-width: 520px;
-      font-size: 1.18rem;
-      line-height: 1.45;
+      max-width: 540px;
+      font-size: 1.16rem;
+      line-height: 1.48;
       letter-spacing: -0.015em;
       color: var(--muted);
     }
@@ -203,11 +203,12 @@
       padding: 52px 40px 44px;
       border-radius: 26px;
       background: var(--surface);
+      border: 1px solid var(--hairline-soft);
       text-align: center;
     }
 
     .showcase-eyebrow {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--link);
       margin-bottom: 8px;
@@ -222,7 +223,7 @@
 
     .showcase p {
       margin: 0 auto 28px;
-      max-width: 540px;
+      max-width: 560px;
       font-size: 1rem;
       line-height: 1.55;
       color: var(--muted);
@@ -279,7 +280,7 @@
 
     .repo-item {
       display: grid;
-      grid-template-columns: 200px 1fr auto;
+      grid-template-columns: 220px 1fr auto;
       gap: 20px;
       align-items: baseline;
       padding: 18px 8px;
@@ -365,17 +366,17 @@
       <div class="nav-links">
         <a class="nav-primary" href="/kite">KitBrowser</a>
         <a href="#projeler">Projeler</a>
-        <a href="#iletisim">İletişim</a>
+        <a href="#teknolojiler">Teknolojiler</a>
       </div>
     </nav>
   </div>
 
   <main class="container">
     <section class="hero" id="iletisim">
-      <div class="hero-eyebrow">Yazılım Geliştirici &middot; Mersin</div>
+      <div class="hero-eyebrow">Bilgisayar Programcılığı &middot; Çukurova Üniversitesi</div>
       <h1>İbrahim</h1>
       <p class="hero-sub">
-        2017'den beri robotik kodlama, C++, HTML/CSS/JavaScript ve Rust ile sade, hızlı yazılımlar geliştiriyorum.
+        Küçük projeler geliştirerek ve üreterek öğreniyorum. Web, mobil ve günlük kullanıma yönelik pratik yazılım araçları üzerine çalışıyorum.
       </p>
 
       <div class="hero-actions">
@@ -393,25 +394,25 @@
     </section>
 
     <section class="showcase" aria-label="Öne çıkan proje">
-      <div class="showcase-eyebrow" id="kbVerBadge">KitBrowser v1.6.4 &middot; Windows x64</div>
+      <div class="showcase-eyebrow" id="kbVerBadge">KitBrowser Chromium v1.1.0 &middot; WebView2 v1.6.4</div>
       <h2>Sade. Hızlı. Yerel.</h2>
       <p>
-        Rust ve native Win32 arayüzüyle yazılmış, Safari esintili hafif Windows tarayıcısı. Boş başlangıçta sıfır WebView2 süreci açar ve arka plan sekmelerini uyutur.
+        Pure Rust ile geliştirilmiş Windows x64 tarayıcısı. Tam uyumlu Chromium (CEF 158 + Direct2D + Mica) ve ultra hafif WebView2 sürümleriyle.
       </p>
-      <a class="link-arrow" href="/kite">Detayları gör ve indir &rsaquo;</a>
+      <a class="link-arrow" href="/kite">Sürümleri incele ve indir &rsaquo;</a>
 
       <div class="showcase-stats">
         <div>
+          <div class="stat-num">CEF 158</div>
+          <div class="stat-cap">Chromium sürümünde Direct2D arayüz</div>
+        </div>
+        <div>
           <div class="stat-num">0</div>
-          <div class="stat-cap">Boş başlangıçta WebView2 süreci</div>
+          <div class="stat-cap">WebView2 boş başlangıç süreci</div>
         </div>
         <div>
-          <div class="stat-num">15 dk</div>
-          <div class="stat-cap">Akıllı uyku ve oturum koruma</div>
-        </div>
-        <div>
-          <div class="stat-num">P-256</div>
-          <div class="stat-cap">İmzalı güncelleme ve yerel DoH</div>
+          <div class="stat-num">GPL-3.0</div>
+          <div class="stat-cap">Açık kaynak ve imzalı dağıtım</div>
         </div>
       </div>
     </section>
@@ -424,22 +425,22 @@
       <div class="repo-list" id="repoList"></div>
     </section>
 
-    <section class="section">
+    <section id="teknolojiler" class="section">
       <div class="section-head">
-        <h2>Odak</h2>
+        <h2>Kullandığım Teknolojiler &amp; Odak</h2>
       </div>
       <div class="focus-grid">
         <div class="focus-item">
-          <h3>Masaüstü &amp; Sistem</h3>
-          <p>Rust, C++, Win32 GDI/DWM, WebView2 ve düşük bellekli uygulama mimarileri.</p>
+          <h3>Diller &amp; Web Temelleri</h3>
+          <p>Python, Java, C#, HTML, CSS ve JavaScript; masaüstü tarafında ise Rust ile yerel Windows uygulamaları.</p>
         </div>
         <div class="focus-item">
-          <h3>Web &amp; Arayüz</h3>
-          <p>TypeScript, Node.js, sade statik arayüzler ve Cloudflare Workers.</p>
+          <h3>Framework &amp; Arayüz</h3>
+          <p>Web ve mobil projelerde React, FastAPI ve Flutter; masaüstünde Direct2D ve Win32 tabanlı sade arayüzler.</p>
         </div>
         <div class="focus-item">
-          <h3>Dağıtım &amp; Güvenlik</h3>
-          <p>Inno Setup paketleme, ECDSA P-256 imzalı güncelleme akışı ve GitHub Releases.</p>
+          <h3>Araçlar &amp; Geliştirme Pratiği</h3>
+          <p>SQLite, Git ve VS Code; hata ayıklama (debugging), test yazımı ve dokümantasyon becerilerini sürekli geliştirme.</p>
         </div>
       </div>
     </section>
@@ -490,6 +491,13 @@
 
       const fallbackRepos = [
         {
+          name: "KitBrowser-Chromium",
+          html_url: "/kite",
+          description: "Pure Rust, Direct2D, Windows 11 Mica ve CEF 158 tabanlı Chromium tarayıcısı.",
+          language: "Rust",
+          year: "2026"
+        },
+        {
           name: "KitBrowser",
           html_url: "/kite",
           description: "Rust + Win32 + WebView2 tabanlı düşük bellekli Windows tarayıcısı.",
@@ -537,11 +545,11 @@
           if (!res.ok) throw new Error("HTTP " + res.status);
           const repos = await res.json();
           const filtered = repos
-            .filter((r) => !r.fork && !r.archived && r.name.toLowerCase() !== "luqisdev.github.io")
+            .filter((r) => !r.fork && !r.archived && r.name.toLowerCase() !== "luqisdev.github.io" && r.name.toLowerCase() !== "luqisdev")
             .slice(0, 6)
             .map((r) => ({
               name: r.name,
-              html_url: r.name === "KitBrowser" ? "/kite" : r.html_url,
+              html_url: (r.name === "KitBrowser" || r.name === "KitBrowser-Chromium") ? "/kite" : r.html_url,
               description: r.description,
               language: r.language || "Kod",
               year: r.pushed_at ? String(new Date(r.pushed_at).getFullYear()) : ""
@@ -555,14 +563,14 @@
         }
       }
 
-      fetch("https://api.github.com/repos/luqisdev/KitBrowser/releases/latest")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((rel) => {
-          if (rel && rel.tag_name) {
-            document.getElementById("kbVerBadge").textContent = `KitBrowser ${rel.tag_name} \u00b7 Windows x64`;
-          }
-        })
-        .catch(() => {});
+      Promise.all([
+        fetch("https://api.github.com/repos/luqisdev/KitBrowser-Chromium/releases/latest").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetch("https://api.github.com/repos/luqisdev/KitBrowser/releases/latest").then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      ]).then(([cr, wv]) => {
+        const crTag = cr && cr.tag_name ? cr.tag_name : "v1.1.0";
+        const wvTag = wv && wv.tag_name ? wv.tag_name : "v1.6.4";
+        document.getElementById("kbVerBadge").textContent = `KitBrowser Chromium ${crTag} \u00b7 WebView2 ${wvTag}`;
+      });
 
       loadRepos();
     })();
