@@ -533,6 +533,93 @@
     .status {
       margin-top: 14px;
       font-size: 0.84rem;
+    }
+
+    /* Comparison & Changelog */
+    .compare-section, .changelog-section {
+      padding-bottom: 84px;
+    }
+
+    .compare-card {
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-soft);
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .compare-table th, .compare-table td {
+      padding: 15px 22px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+
+    .compare-table th {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .compare-table td:first-child {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .changelog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .cl-card {
+      padding: 26px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-soft);
+    }
+
+    .cl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cl-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--link);
+    }
+
+    .cl-date {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .cl-body {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: rgba(245, 245, 247, 0.78);
+      white-space: pre-line;
+      max-height: 160px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 720px) {
+      .changelog-grid { grid-template-columns: 1fr; }
+    }
       min-height: 1.2em;
       color: var(--muted);
     }
@@ -714,6 +801,70 @@
       </div>
     </section>
 
+    <section id="compare" class="compare-section">
+      <h2 class="section-title" data-i18n="compareTitle">Compare editions.</h2>
+      <p class="section-sub" data-i18n="compareSub">Same privacy-first Rust philosophy, two distinct Windows engines.</p>
+      <div class="compare-card">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th data-i18n="cmpFeature">Feature</th>
+              <th>Chromium Edition</th>
+              <th>WebView2 Edition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="cmpEngine">Rendering Engine</td>
+              <td>Chromium (CEF 158)</td>
+              <td>Microsoft Edge WebView2</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpUi">UI Renderer</td>
+              <td>Direct2D + DirectWrite + Mica</td>
+              <td>Win32 GDI+ + DWM Mica</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpTabs">Tabs &amp; Navigation</td>
+              <td data-i18n="cmpTabsCr">Vertical Tabs, Tear-off Windows, Mouse Gestures</td>
+              <td data-i18n="cmpTabsWv">Split View, Tab Sleep (15m), Command Palette</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpPrivacy">Privacy &amp; Vault</td>
+              <td data-i18n="cmpPrivCr">Adblocker, Userscripts, Auto Save Password</td>
+              <td data-i18n="cmpPrivWv">Adblocker, Scoped 1.1.1.1 DoH, DPAPI Vault</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpBackup">Profiles &amp; Updates</td>
+              <td data-i18n="cmpUpdCr">In-App SHA-256 Updater + Multi-Profile</td>
+              <td data-i18n="cmpUpdWv">ECDSA P-256 Updater + Portable Backup</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="changelog" class="changelog-section">
+      <h2 class="section-title" data-i18n="clTitle">Latest releases.</h2>
+      <p class="section-sub" data-i18n="clSub">Synced directly from GitHub Releases.</p>
+      <div class="changelog-grid">
+        <article class="cl-card">
+          <div class="cl-head">
+            <span class="cl-tag" id="clCrTag">Chromium · v1.0.3</span>
+            <span class="cl-date" id="clCrDate">Latest</span>
+          </div>
+          <p class="cl-body" id="clCrBody">Direct2D + CEF 158, Vertical Tabs, Password Vault copy/delete, Userscripts Cookie Hider, Download Pause/Resume &amp; Mouse Gestures.</p>
+        </article>
+        <article class="cl-card">
+          <div class="cl-head">
+            <span class="cl-tag" id="clWvTag">WebView2 · v1.6.5</span>
+            <span class="cl-date" id="clWvDate">Latest</span>
+          </div>
+          <p class="cl-body" id="clWvBody">Ultra-lightweight Win32 + WebView2, Split View, Custom Search Engines (%s), Multi-Profile Switcher &amp; Full Portable Backup.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="architecture" class="editorial" aria-label="Architecture">
       <h2 class="section-title">Built with restraint.</h2>
       <div class="editorial-grid">
@@ -824,7 +975,23 @@
         navFeedback: "Feedback",
         heroTitle: "Fast. Quiet. Native.",
         download: "Download Installer",
-        notes: "Release notes"
+        notes: "Release notes",
+        compareTitle: "Compare editions.",
+        compareSub: "Same privacy-first Rust philosophy, two distinct Windows engines.",
+        cmpFeature: "Feature",
+        cmpEngine: "Rendering Engine",
+        cmpUi: "UI Renderer",
+        cmpTabs: "Tabs & Navigation",
+        cmpTabsCr: "Vertical Tabs, Tear-off Windows, Mouse Gestures",
+        cmpTabsWv: "Split View, Tab Sleep (15m), Command Palette",
+        cmpPrivacy: "Privacy & Vault",
+        cmpPrivCr: "Adblocker, Userscripts, Auto Save Password",
+        cmpPrivWv: "Adblocker, Scoped 1.1.1.1 DoH, DPAPI Vault",
+        cmpBackup: "Profiles & Updates",
+        cmpUpdCr: "In-App SHA-256 Updater + Multi-Profile",
+        cmpUpdWv: "ECDSA P-256 Updater + Portable Backup",
+        clTitle: "Latest releases.",
+        clSub: "Synced directly from GitHub Releases."
       },
       tr: {
         navEditions: "Sürümler",
@@ -832,7 +999,23 @@
         navFeedback: "Geri Bildirim",
         heroTitle: "Hızlı. Sade. Yerel.",
         download: "Kurulumu İndir",
-        notes: "Sürüm notları"
+        notes: "Sürüm notları",
+        compareTitle: "Sürümleri karşılaştır.",
+        compareSub: "Aynı gizlilik odaklı Rust felsefesi, iki farklı Windows motoru.",
+        cmpFeature: "Özellik",
+        cmpEngine: "Görüntüleme Motoru",
+        cmpUi: "Arayüz Çizimi",
+        cmpTabs: "Sekmeler ve Gezinme",
+        cmpTabsCr: "Dikey Sekmeler, Pencereye Ayırma, Fare Hareketleri",
+        cmpTabsWv: "Bölünmüş Ekran, Sekme Uyutma (15 dk), Komut Paleti",
+        cmpPrivacy: "Gizlilik ve Kasa",
+        cmpPrivCr: "Reklam Engelleyici, Kullanıcı Betikleri, Otomatik Şifre Kaydı",
+        cmpPrivWv: "Reklam Engelleyici, 1.1.1.1 DoH, DPAPI Şifre Kasası",
+        cmpBackup: "Profiller ve Güncelleme",
+        cmpUpdCr: "Uygulama İçi SHA-256 Güncelleyici + Çoklu Profil",
+        cmpUpdWv: "ECDSA P-256 Güncelleyici + Taşınabilir Yedekleme",
+        clTitle: "Son sürümler.",
+        clSub: "GitHub Releases üzerinden otomatik senkronize edilir."
       }
     };
 
@@ -973,6 +1156,9 @@
           }
         }
         document.getElementById("cardCrTag").textContent = `Chromium Edition \u00b7 ${tag}`;
+        document.getElementById("clCrTag").textContent = `Chromium \u00b7 ${tag}`;
+        if (rel.published_at) document.getElementById("clCrDate").textContent = rel.published_at.slice(0, 10);
+        if (rel.body) document.getElementById("clCrBody").textContent = rel.body.slice(0, 420);
         if (activeEdition === "chromium") applyEdition("chromium");
       })
       .catch(() => {});
@@ -999,6 +1185,9 @@
           if (sha) editions.webview2.shaHref = sha.browser_download_url;
         }
         document.getElementById("cardWvTag").textContent = `WebView2 Edition \u00b7 ${tag}`;
+        document.getElementById("clWvTag").textContent = `WebView2 \u00b7 ${tag}`;
+        if (rel.published_at) document.getElementById("clWvDate").textContent = rel.published_at.slice(0, 10);
+        if (rel.body) document.getElementById("clWvBody").textContent = rel.body.slice(0, 420);
         if (activeEdition === "webview2") applyEdition("webview2");
       })
       .catch(() => {});
