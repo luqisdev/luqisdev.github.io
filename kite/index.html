@@ -589,20 +589,21 @@
         <span>KitBrowser</span>
       </a>
       <div class="nav-links">
-        <a href="#editions">Editions</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#report">Feedback</a>
+        <a href="#editions" data-i18n="navEditions">Editions</a>
+        <a href="#architecture" data-i18n="navArch">Architecture</a>
+        <a href="#report" data-i18n="navFeedback">Feedback</a>
         <a href="https://github.com/luqisdev" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" id="langToggle" style="background:rgba(255,255,255,0.08);border:1px solid var(--hairline);color:var(--text);border-radius:999px;padding:3px 10px;font-size:0.74rem;cursor:pointer;font-family:inherit;">TR</button>
       </div>
     </nav>
   </div>
 
   <main class="container">
     <section class="hero">
-      <a id="releasePill" class="hero-eyebrow" href="https://github.com/luqisdev/KitBrowser-Chromium/releases/tag/v1.0.2" target="_blank" rel="noopener">
-        <span id="releasePillText">KitBrowser Chromium v1.0.2 for Windows x64</span>
+      <a id="releasePill" class="hero-eyebrow" href="https://github.com/luqisdev/KitBrowser-Chromium/releases/tag/v1.0.3" target="_blank" rel="noopener">
+        <span id="releasePillText">KitBrowser Chromium v1.0.3 for Windows x64</span>
       </a>
-      <h1>Fast. Quiet. Native.</h1>
+      <h1 data-i18n="heroTitle">Fast. Quiet. Native.</h1>
       <p class="hero-sub" id="heroSub">
         Built in pure Rust and Direct2D with Windows 11 Mica and a real Chromium (CEF 158) engine — clean, responsive, and free of web UI bloat.
       </p>
@@ -764,42 +765,94 @@
 
     const editions = {
       chromium: {
-        tag: "v1.0.2",
-        pillText: "KitBrowser Chromium v1.0.2 for Windows x64",
-        pillHref: "https://github.com/luqisdev/KitBrowser-Chromium/releases/tag/v1.0.2",
+        tag: "v1.0.3",
+        pillText: "KitBrowser Chromium v1.0.3 for Windows x64",
+        pillHref: "https://github.com/luqisdev/KitBrowser-Chromium/releases/tag/v1.0.3",
         heroSub: "Built in pure Rust and Direct2D with Windows 11 Mica and a real Chromium (CEF 158) engine — clean, responsive, and free of web UI bloat.",
-        installerHref: "https://github.com/luqisdev/KitBrowser-Chromium/releases/download/v1.0.2/KitBrowser-Chromium-Setup-x64-1.0.2.exe",
+        heroSubTr: "Pure Rust, Direct2D, Windows 11 Mica ve gerçek Chromium (CEF 158) motoruyla geliştirildi — sade, hızlı ve web UI yükünden arınmış.",
+        installerHref: "https://github.com/luqisdev/KitBrowser-Chromium/releases/download/v1.0.3/KitBrowser-Chromium-Setup-x64-1.0.3.exe",
         secondaryText: "View Source \u203a",
+        secondaryTextTr: "Kaynak Kod \u203a",
         secondaryHref: "https://github.com/luqisdev/KitBrowser-Chromium",
         secondaryExternal: true,
-        notesHref: "https://github.com/luqisdev/KitBrowser-Chromium/releases/tag/v1.0.2",
-        shaHref: "",
+        notesHref: "https://github.com/luqisdev/KitBrowser-Chromium/releases/tag/v1.0.3",
+        shaHref: "https://github.com/luqisdev/KitBrowser-Chromium/releases/download/v1.0.3/SHA256SUMS.txt",
         stats: [
           ["CEF 158", "Real Chromium rendering engine with full site compatibility"],
           ["Direct2D", "GPU-accelerated native Rust chrome & Windows 11 Mica"],
           ["Auto", "Built-in GitHub update check & one-click installer"]
+        ],
+        statsTr: [
+          ["CEF 158", "Tam site uyumluluğu sunan gerçek Chromium motoru"],
+          ["Direct2D", "Donanım hızlandırmalı yerel Rust arayüzü ve Mica"],
+          ["Otomatik", "Yerleşik GitHub güncelleme denetimi ve SHA-256 doğrulama"]
         ]
       },
       webview2: {
-        tag: "v1.6.4",
-        pillText: "KitBrowser WebView2 v1.6.4 for Windows x64",
-        pillHref: "https://github.com/luqisdev/KitBrowser/releases/tag/v1.6.4",
+        tag: "v1.6.5",
+        pillText: "KitBrowser WebView2 v1.6.5 for Windows x64",
+        pillHref: "https://github.com/luqisdev/KitBrowser/releases/tag/v1.6.5",
         heroSub: "A minimalist Windows browser built in Rust and Win32 — with one live WebView2 controller per window and zero cold-start bloat.",
-        installerHref: "https://github.com/luqisdev/KitBrowser/releases/download/v1.6.4/KitBrowser-Setup-x64-1.6.4.exe",
+        heroSubTr: "Rust ve Win32 ile geliştirilmiş minimalist Windows tarayıcısı — pencere başına tek WebView2 denetleyicisi ve sıfır soğuk başlangıç yükü.",
+        installerHref: "https://github.com/luqisdev/KitBrowser/releases/download/v1.6.5/KitBrowser-Setup-x64-1.6.5.exe",
         secondaryText: "Portable ZIP \u203a",
-        secondaryHref: "https://github.com/luqisdev/KitBrowser/releases/download/v1.6.4/KitBrowser-Portable-x64-1.6.4.zip",
+        secondaryTextTr: "Taşınabilir ZIP \u203a",
+        secondaryHref: "https://github.com/luqisdev/KitBrowser/releases/download/v1.6.5/KitBrowser-Portable-x64-1.6.5.zip",
         secondaryExternal: false,
-        notesHref: "https://github.com/luqisdev/KitBrowser/releases/tag/v1.6.4",
-        shaHref: "https://github.com/luqisdev/KitBrowser/releases/download/v1.6.4/SHA256SUMS.txt",
+        notesHref: "https://github.com/luqisdev/KitBrowser/releases/tag/v1.6.5",
+        shaHref: "https://github.com/luqisdev/KitBrowser/releases/download/v1.6.5/SHA256SUMS.txt",
         stats: [
           ["0", "WebView2 processes on cold blank startup"],
           ["15m", "Idle sleep with scroll and session preserved"],
           ["P-256", "Signed updates and scoped Cloudflare DoH"]
+        ],
+        statsTr: [
+          ["0", "Boş başlangıçta sıfır WebView2 süreci"],
+          ["15 dk", "Kaydırma ve oturumu koruyan akıllı sekme uykusu"],
+          ["P-256", "İmzalı güncellemeler ve tarayıcıya özel DoH"]
         ]
       }
     };
 
     let activeEdition = "chromium";
+    let currentLang = localStorage.getItem("kitbw_lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+
+    const i18nStrings = {
+      en: {
+        navEditions: "Editions",
+        navArch: "Architecture",
+        navFeedback: "Feedback",
+        heroTitle: "Fast. Quiet. Native.",
+        download: "Download Installer",
+        notes: "Release notes"
+      },
+      tr: {
+        navEditions: "Sürümler",
+        navArch: "Mimari",
+        navFeedback: "Geri Bildirim",
+        heroTitle: "Hızlı. Sade. Yerel.",
+        download: "Kurulumu İndir",
+        notes: "Sürüm notları"
+      }
+    };
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("kitbw_lang", lang);
+      const t = i18nStrings[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k]) el.textContent = t[k];
+      });
+      document.getElementById("installerBtn").textContent = t.download;
+      document.getElementById("notesLink").textContent = t.notes;
+      document.getElementById("langToggle").textContent = lang === "en" ? "TR" : "EN";
+      applyEdition(activeEdition);
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "tr" : "en");
+    });
 
     function applyEdition(key) {
       activeEdition = key;
@@ -812,11 +865,11 @@
 
       document.getElementById("releasePill").href = d.pillHref;
       document.getElementById("releasePillText").textContent = d.pillText;
-      document.getElementById("heroSub").textContent = d.heroSub;
+      document.getElementById("heroSub").textContent = currentLang === "tr" ? d.heroSubTr : d.heroSub;
       document.getElementById("installerBtn").href = d.installerHref;
 
       const sec = document.getElementById("secondaryBtn");
-      sec.textContent = d.secondaryText;
+      sec.textContent = currentLang === "tr" ? d.secondaryTextTr : d.secondaryText;
       sec.href = d.secondaryHref;
       if (d.secondaryExternal) {
         sec.target = "_blank";
@@ -838,11 +891,13 @@
         shaSep.classList.add("hidden");
       }
 
+      const statsArr = currentLang === "tr" ? d.statsTr : d.stats;
       for (let i = 0; i < 3; i++) {
-        document.getElementById(`stat${i + 1}Num`).textContent = d.stats[i][0];
-        document.getElementById(`stat${i + 1}Label`).textContent = d.stats[i][1];
+        document.getElementById(`stat${i + 1}Num`).textContent = statsArr[i][0];
+        document.getElementById(`stat${i + 1}Label`).textContent = statsArr[i][1];
       }
     }
+    applyLanguage(currentLang);
 
     document.querySelectorAll(".ed-tab").forEach((btn) => {
       btn.addEventListener("click", () => applyEdition(btn.dataset.edition));
